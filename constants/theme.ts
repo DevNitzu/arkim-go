@@ -10,20 +10,32 @@ const tintColorDark = '#fff';
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
     tint: tintColorLight,
     icon: '#687076',
     tabIconDefault: '#687076',
     tabIconSelected: tintColorLight,
+    
+    text: '#11181C',
+    background: '#fff',
+    colorPrimario: '#25142D',
+    colorSecundario: '#A83466',
+    inputBackground: '#d1d1d1ff',
+    inputIcon: '#666666',
+    tarjetaBackground: '#d1d1d1ff',
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
     tint: tintColorDark,
     icon: '#9BA1A6',
     tabIconDefault: '#9BA1A6',
     tabIconSelected: tintColorDark,
+    
+    text: '#ECEDEE',
+    background: '#151718',
+    colorPrimario: '#25142D',
+    colorSecundario: '#A83466',
+    inputBackground: '#222222ff',
+    inputIcon: '#666666',
+    tarjetaBackground: '#222222ff',
   },
 };
 

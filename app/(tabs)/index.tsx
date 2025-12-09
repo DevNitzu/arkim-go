@@ -1,98 +1,205 @@
+import React from 'react';
+import { StyleSheet, Text, View, ScrollView, Pressable, useColorScheme } from 'react-native';
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { Colors } from '@/constants/theme';
+import { useThemeColor } from '@/hooks/use-theme-color';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+// Asumo que estos componentes ya los tienes creados o son placeholders
+import TrainingStreak from '@/components/ui/TrainingStreak';
+import TrainingDistribution from '@/components/ui/TrainingDistribution';
+import WeightEvolution from '@/components/ui/WeightEvolution';
+import { ScreenContainer } from '@/components/ScreenContainer';
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const colorScheme = useColorScheme() ?? 'light';
+  const theme = Colors[colorScheme];
+  
+  // Colores dinámicos
+  const textColor = useThemeColor({}, 'text');
+  const cardBg = theme.tarjetaBackground;
+  const iconColor = theme.icon;
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  return (
+    <ScreenContainer>
+        {/* Usamos ScrollView para permitir scroll si las gráficas son altas */}
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 100 }}>
+            
+            {/* --- HEADER --- */}
+            <View style={styles.header}>
+                <View style={styles.userInfo}>
+                    <View style={[styles.avatarContainer, { borderColor: theme.colorSecundario }]}>
+                        <Image
+                            source={{ uri: 'https://picsum.photos/200/200' }}
+                            style={styles.avatar}
+                            contentFit="cover"
+                        />
+                    </View>
+                    <View style={styles.textContainer}>
+                        <Text style={[styles.greeting, { color: textColor }]}>Hola, Juan!</Text>
+                        <Text style={[styles.subtext, { color: iconColor }]}>Listo para entrenar?</Text>
+                    </View>
+                </View>
+
+                {/* Botón de notificaciones */}
+                <Pressable style={[styles.iconButton, { backgroundColor: cardBg }]}>
+                    <Ionicons name="notifications-outline" size={24} color={textColor} />
+                    <View style={styles.notificationDot} />
+                </Pressable>
+            </View>
+
+            {/* --- SECCIÓN PRINCIPAL (Resumen) --- */}
+            {/* Aquí podrías poner un botón grande de "Nuevo Entrenamiento" si quisieras */}
+            
+            {/* Tarjeta 1: Racha (Le damos un estilo destacado) */}
+            <View style={styles.sectionTitleContainer}>
+                 <Text style={[styles.sectionTitle, { color: textColor }]}>Tu Actividad</Text>
+            </View>
+
+            <View style={[styles.card, { backgroundColor: cardBg }]}>
+                <View style={styles.cardHeader}>
+                    <View style={styles.cardTitleContainer}>
+                        <Ionicons name="flame" size={20} color="#FF5722" />
+                        <Text style={[styles.cardTitle, { color: textColor }]}>Racha Actual</Text>
+                    </View>
+                    <Ionicons name="chevron-forward" size={18} color={iconColor} />
+                </View>
+                <View style={styles.cardContent}>
+                    <TrainingStreak />
+                </View>
+            </View>
+
+            {/* Tarjeta 2: Distribución Muscular */}
+            <View style={[styles.card, { backgroundColor: cardBg }]}>
+                <View style={styles.cardHeader}>
+                    <View style={styles.cardTitleContainer}>
+                        <Ionicons name="body" size={20} color={theme.colorSecundario} />
+                        <Text style={[styles.cardTitle, { color: textColor }]}>Distribución</Text>
+                    </View>
+                </View>
+                <View style={styles.cardContent}>
+                    <TrainingDistribution />
+                </View>
+            </View>
+
+            {/* Tarjeta 3: Evolución de Peso */}
+            <View style={[styles.card, { backgroundColor: cardBg }]}>
+                <View style={styles.cardHeader}>
+                    <View style={styles.cardTitleContainer}>
+                        <Ionicons name="stats-chart" size={20} color={theme.colorPrimario} />
+                        <Text style={[styles.cardTitle, { color: textColor }]}>Progreso de Peso</Text>
+                    </View>
+                </View>
+                <View style={styles.cardContent}>
+                    <WeightEvolution />
+                </View>
+            </View>
+
+        </ScrollView>
+    </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
+  // Header Styles
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    marginBottom: 20,
+  },
+  userInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  avatarContainer: {
+    borderWidth: 2,
+    borderRadius: 28,
+    padding: 2, // Espacio entre borde e imagen
+  },
+  avatar: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: '#ccc',
+  },
+  textContainer: {
+    justifyContent: 'center',
+  },
+  greeting: {
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  subtext: {
+    fontSize: 14,
+  },
+  iconButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative', // Para el punto de notificación
+  },
+  notificationDot: {
+    position: 'absolute',
+    top: 10,
+    right: 12,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: '#FF3B30',
+    borderWidth: 1,
+    borderColor: '#fff',
+  },
+
+  // Titles
+  sectionTitleContainer: {
+    paddingHorizontal: 20,
+    marginBottom: 10,
+  },
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+  },
+
+  // Cards Styles
+  card: {
+    marginHorizontal: 20,
+    marginBottom: 16, // Separación entre tarjetas
+    padding: 20,
+    borderRadius: 24,
+    // Sombras suaves para dar profundidad
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.05,
+    shadowRadius: 4.65,
+    elevation: 4,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+  cardTitleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  cardTitle: {
+    fontSize: 16,
+    fontWeight: '600',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  cardContent: {
+    // Aquí es donde se renderizan tus componentes importados
+    // Aseguramos que tengan espacio suficiente
+    minHeight: 50, 
   },
 });
